@@ -1,0 +1,100 @@
+abstract class Currency {
+    protected double amount;
+
+    public Currency(double amount) {
+        this.amount = amount;
+    }
+
+    public abstract double toUAH();
+    public abstract void display();
+
+    public double getAmount() {
+        return amount;
+    }
+}
+
+class Dollar extends Currency {
+    private static final double RATE_TO_UAH = 42.0;
+
+    public Dollar(double amount) {
+        super(amount);
+    }
+
+    @Override
+    public double toUAH() {
+        return amount * RATE_TO_UAH;
+    }
+
+    @Override
+    public void display() {
+        System.out.println(amount + " dollars " + " = " + toUAH() + "UAH");
+    }
+
+    @Override
+    public String toString() {
+        return amount + " dollars " +  "in UAH = " + toUAH();
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (!(obj instanceof Dollar)) return false;
+        Dollar other = (Dollar) obj;
+        return Double.compare(amount, other.amount) == 0;
+    }
+}
+
+class Euro extends Currency {
+    private static final double RATE_TO_UAH = 45.0;
+
+    public Euro(double amount) {
+        super(amount);
+    }
+
+    @Override
+    public double toUAH() {
+        return amount * RATE_TO_UAH;
+    }
+
+    @Override
+    public void display() {
+        System.out.println(amount + " euros" + " = " + toUAH() + "UAH");
+    }
+
+    @Override
+    public String toString() {
+        return amount + " euros " + "in UAH = " + toUAH();
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (!(obj instanceof Euro)) return false;
+        Euro other = (Euro) obj;
+        return Double.compare(amount, other.amount) == 0;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Currency[] currencies = new Currency[4];
+        currencies[0] = new Dollar(100);
+        currencies[1] = new Euro(50);
+        currencies[2] = new Dollar(200);
+        currencies[3] = new Euro(75);
+
+        System.out.println();
+        for (Currency c : currencies) {
+            c.display();
+        }
+
+        System.out.println("\nToString: ");
+        for (Currency c : currencies) {
+            System.out.println(c);
+        }
+
+        System.out.println();
+        System.out.println("Dollar(100) equals Dollar(200): " + currencies[0].equals(currencies[2]));
+        System.out.println("Euro(50) equals Euro(50): " + currencies[1].equals(new Euro(50)));
+    }
+}
