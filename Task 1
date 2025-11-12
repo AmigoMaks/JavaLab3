@@ -1,0 +1,71 @@
+class Place {
+    protected String name;
+    protected String country;
+
+    public Place(String name, String country) {
+        this.name = name;
+        this.country = country;
+    }
+
+    public void Show() {
+        System.out.println("Place: " + name + ", Country: " + country);
+    }
+}
+
+class Region extends Place {
+    protected double area;
+
+    public Region(String name, String country, double area) {
+        super(name, country);
+        this.area = area;
+    }
+
+    @Override
+    public void Show() {
+        System.out.println("Region: " + name + ", Country: " + country + ", Area: " + area + " km^2");
+    }
+}
+
+class City extends Region {
+    protected int population;
+
+    public City(String name, String country, double area, int population) {
+        super(name, country, area);
+        this.population = population;
+    }
+
+    @Override
+    public void Show() {
+        System.out.println("City: " + name + ", Country: " + country + ", Area: " + area + " km^2, Population: " + population);
+    }
+}
+
+class Metropolis extends City {
+    protected int DistrictsNumber;
+
+    public Metropolis(String name, String country, double area, int population, int DistrictsNumber) {
+        super(name, country, area, population);
+        this.DistrictsNumber = DistrictsNumber;
+    }
+
+    @Override
+    public void Show() {
+        System.out.println("Metropolis: " + name + ", Country: " + country +
+                           ", Area: " + area + " km^2, Population: " + population +
+                           ", Districts: " + DistrictsNumber);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Place[] places = new Place[4];
+        places[0] = new Place("Hoverla", "Ukraine");
+        places[1] = new Region("Rivne Region", "Ukraine", 20100);
+        places[2] = new City("Rivne", "Ukraine", 58, 243000);
+        places[3] = new Metropolis("Kyiv", "Ukraine", 847, 3140000, 10);
+
+        for (Place p : places) {
+            p.Show();
+        }
+    }
+}
