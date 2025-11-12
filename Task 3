@@ -1,0 +1,99 @@
+interface Norm {
+    double calculateModule();
+    double calculateNorm();
+}
+
+class Vector2D implements Norm {
+    private final double x;
+    private final double y;
+
+    public Vector2D(double x, double y) {
+        this.x = x;
+        this.y = y;
+    }
+
+    @Override
+    public double calculateModule() {
+        return Math.sqrt(x * x + y * y);
+    }
+
+    @Override
+    public double calculateNorm() {
+        double module = calculateModule();
+        return module * module;
+    }
+
+    @Override
+    public String toString() {
+        return "Vector2D(" + x + "; " + y + ")";
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (!(obj instanceof Vector2D)) return false;
+        Vector2D other = (Vector2D) obj;
+        return Double.compare(x, other.x) == 0 && Double.compare(y, other.y) == 0;
+    }
+}
+
+class Vector3D implements Norm {
+    private final double x;
+    private final double y;
+    private final double z;
+
+    public Vector3D(double x, double y, double z) {
+        this.x = x;
+        this.y = y;
+        this.z = z;
+    }
+
+    @Override
+    public double calculateModule() {
+        return Math.max(x, Math.max(y, z));
+    }
+
+    @Override
+    public double calculateNorm() {
+        double module = calculateModule();
+        return module * module;
+    }
+
+    @Override
+    public String toString() {
+        return "Vector3D(" + x + "; " + y + "; " + z + ")";
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (!(obj instanceof Vector3D)) return false;
+        Vector3D other = (Vector3D) obj;
+        return Double.compare(x, other.x) == 0 && Double.compare(y, other.y) == 0 && Double.compare(z, other.z) == 0;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Norm[] vectors = new Norm[] {
+            new Vector2D(3, 4),
+            new Vector3D(2, 5, 7),
+            new Vector2D(1, 1),
+            new Vector3D(4, 9, 2)
+        };
+
+        for (Norm v : vectors) {
+            System.out.println(v.toString());
+            System.out.println("Module: " + v.calculateModule());
+            System.out.println("Norm: " + v.calculateNorm());
+            System.out.println();
+        }
+
+        Vector2D v1 = new Vector2D(3, 4);
+        Vector2D v2 = new Vector2D(3, 4);
+        Vector3D v3 = new Vector3D(2, 5, 7);
+
+        System.out.println("v1 equals v2: " + v1.equals(v2));
+        System.out.println("v1 equals v3: " + v1.equals(v3));
+    }
+}
